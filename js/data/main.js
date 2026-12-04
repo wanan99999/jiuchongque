@@ -168,7 +168,7 @@ E('p1', {
   ch: '第二回 · 初入宫闱', place: '撷芳殿', scene: 'palace', kind: 'promote',
   enter: function (s) {
     var n = s.st.favor >= 50 ? 2 : (s.st.favor >= 25 ? 1 : 0);
-    return n ? { rankUp: n } : {};
+    return n ? { rankUp: n, danger: -8 } : { danger: -8 };
   },
   text: function (s) {
     if (s.tmp.promoted) return [
@@ -304,7 +304,7 @@ E('m_midautumn', {
 
 E('p2', {
   ch: '第三回 · 暗流', place: '撷芳殿', scene: 'palace', kind: 'promote',
-  enter: function (s) { return s.st.favor >= 45 ? { rankUp: 1 } : {}; },
+  enter: function (s) { return s.st.favor >= 55 ? { rankUp: 1, danger: -8 } : { danger: -8 }; },
   text: function (s) {
     if (s.tmp.promoted) return [
       '秋去冬来，又是一年。',
@@ -349,6 +349,7 @@ E('m_sick', {
 
 E('m_preg', {
   ch: '第四回 · 风波', place: '撷芳殿', scene: 'palace',
+  enter: function () { return { f: 'preg' }; },
   text: function (s) {
     var a = [
       '开春时，你诊出了喜脉。皇帝大喜，当日便赏下流水般的东西，又下旨撷芳殿一应份例加倍。',
@@ -406,6 +407,7 @@ E('m_birth', {
 
 E('m_cold', {
   ch: '第四回 · 风波', place: '撷芳殿', scene: 'snow',
+  enter: function () { return { f: 'cold' }; },
   text: [
     '转眼一年，皇帝已许久不曾踏进撷芳殿。',
     '门前冷落，内务府送来的炭里掺了烟煤，熏得人咳嗽；份例里的茶叶也换成了陈的。宫人们嘴上不说，脚底下却懒了。倒是绛雪轩那边夜夜笙歌——听说姜采薇最近很得圣心。',
@@ -418,7 +420,7 @@ E('m_cold', {
     { t: '心灰意冷，自请去京郊皇觉寺带发修行，为太后与皇上祈福。',
       eff: { virtue: 5 },
       r: '你跪在长乐宫外递了请罪折子。太后沉默良久，叹了口气，准了。',
-      go: 'END:qingdeng' },
+      go: 'q1' },
     { t: '拿出攒下的体己，托人送给御前的常喜公公，求他在皇上面前“提一提”你。',
       bad: true,
       why: '你刚听说的那桩旧事就是前车之鉴：塞银子给御前的人，太监被杖毙，答应被降位迁宫。常喜是皇上的心腹，皇上最恨后妃交结内侍、打探御前。',
@@ -497,7 +499,7 @@ E('m_wugu', {
 /* ───────────── 第五回 · 风起 ───────────── */
 
 E('m_north', {
-  ch: '第五回 · 风起', place: '撷芳殿', scene: 'night',
+  ch: '第六回 · 风起', place: '撷芳殿', scene: 'night',
   text: [
     '北疆传来消息：镇北大将军温烈谎报军功、克扣军饷，被十三位御史联名弹劾。皇帝下旨，召温烈即刻回京。',
     '一夜之间，昭华宫门可罗雀。',
@@ -528,12 +530,15 @@ function evidenceList(s) {
   if (has(s, 'qin_ally')) e.push('秦姑姑暗中抄来的尚宫局账目：凤仪宫历年支取的红花、麝香，远超用度');
   if (has(s, 'jiang_fake_known')) e.push('沈太医记下的绛雪轩脉案：姜采薇当日根本不曾有孕');
   if (has(s, 'shen_ally') && !has(s, 'yao_evidence')) e.push('沈太医愿意出面作证，说出太医院里那些被压下的脉案');
+  if (has(s, 'min_secret')) e.push('冷宫里敏妃的话：当年教她在枕边进言的，正是如今的皇后');
+  if (has(s, 'wen_secret')) e.push('温嫔亲口说出的秘密：裴、温两家十年的军饷交易');
+  if (has(s, 'poison_evidence')) e.push('那份下了毒的吃食留样，与太医的验单'); 
   return e;
 }
 window.evidenceList = evidenceList;
 
 E('m_queenfall', {
-  ch: '第五回 · 风起', place: '凤仪宫', scene: 'palace',
+  ch: '第六回 · 风起', place: '凤仪宫', scene: 'palace',
   text: function (s) {
     var ev = evidenceList(s);
     var a = [
@@ -567,11 +572,11 @@ E('m_queenfall', {
 });
 
 E('p3', {
-  ch: '第五回 · 风起', place: '撷芳殿', scene: 'palace', kind: 'promote',
+  ch: '第六回 · 风起', place: '撷芳殿', scene: 'palace', kind: 'promote',
   enter: function (s) {
-    if (has(s, 'queen_fallen') && s.st.favor >= 55) return { rankUp: 2 };
-    if (s.st.favor >= 50 || has(s, 'queen_fallen')) return { rankUp: 1 };
-    return {};
+    if (has(s, 'queen_fallen') && s.st.favor >= 70) return { rankUp: 2, danger: -8 };
+    if (s.st.favor >= 65 || has(s, 'queen_fallen')) return { rankUp: 1, danger: -8 };
+    return { danger: -8 };
   },
   text: function (s) {
     var a = ['一场风雨过后，六宫重新洗牌。'];
@@ -587,14 +592,14 @@ E('p3', {
 /* ───────────── 第六回 · 终局 ───────────── */
 
 E('m_heir', {
-  ch: '第六回 · 终局', place: '乾元殿', scene: 'night',
+  ch: '第八回 · 终局', place: '乾元殿', scene: 'night',
   text: function (s) {
     var a = [
-      '昭宁九年冬，皇帝染了风寒，缠绵病榻一月不愈。朝中请立太子的折子，一封接一封地递上来。',
+      '昭宁十二年冬，皇帝染了风寒，缠绵病榻一月不愈。朝中请立太子的折子，一封接一封地递上来。',
       '一夜你在乾元殿侍疾，药刚喂完，皇帝靠在引枕上，忽然问：“若朕立煜儿为太子，你当如何？”',
       '他问得很轻，眼睛却看着你。你知道他想起了什么——先帝晚年诸子夺嫡，宫门前血流成河，他是从那场血雨里一步一步走出来的。他这辈子最恨的，就是后宫结党、皇子相争。'
     ];
-    if (has(s, 'son')) a.push('睿儿已经四岁，聪慧伶俐，比煜儿更得皇帝喜欢。你心里不是没有念头。');
+    if (has(s, 'son')) a.push('睿儿已经七岁，聪慧伶俐，比煜儿更得皇帝喜欢。你心里不是没有念头。');
     return a;
   },
   choices: [

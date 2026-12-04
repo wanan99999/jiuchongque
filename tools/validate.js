@@ -66,7 +66,7 @@ function play(idKey, policy) {
     Eng.enter(s, id);
     visited.add(id);
     const ev = G.events[id];
-    checkText(Eng.text(s, ev).concat([Eng.fmt(s, ev.place), Eng.fmt(s, ev.ch)]), id);
+    checkText(Eng.text(s, ev).concat([Eng.fmt(s, Eng.val(s, ev.place)), Eng.fmt(s, Eng.val(s, ev.ch))]), id);
     if (!ev.choices) { id = Eng.next(s); if (!id) { errors.push(`${s.ev}: 去向为空`); return null; } continue; }
     const opts = Eng.choices(s, ev);
     checkText(opts.map(o => o.text), id + ' 选项');

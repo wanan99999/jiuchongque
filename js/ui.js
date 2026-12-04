@@ -191,11 +191,11 @@
   function renderEvent(enterD) {
     var ev = G.events[S.ev];
     renderHud();
-    $('#h-chap').textContent = Eng.fmt(S, ev.ch);
+    $('#h-chap').textContent = Eng.fmt(S, Eng.val(S, ev.ch));
     var card = $('#card');
     card.className = 'card scene-' + (ev.scene || 'palace') + (ev.kind === 'promote' ? ' promote' : '');
     card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter');
-    $('#place').innerHTML = '<span>' + esc(Eng.fmt(S, ev.place)) + '</span>';
+    $('#place').innerHTML = '<span>' + esc(Eng.fmt(S, Eng.val(S, ev.place))) + '</span>';
     $('#result').hidden = true;
     $('#choices').innerHTML = '';
     $('#enter-d').innerHTML = '';
@@ -314,7 +314,7 @@
     if (!rec || !rec.s) return null;
     var s = rec.s, I = G.identities[s.id];
     if (!I) return null;
-    var ev = G.events[s.ev], ch = s.res ? s.res.ch : (ev ? Eng.fmt(s, ev.ch) : '结局');
+    var ev = G.events[s.ev], ch = s.res ? s.res.ch : (ev ? Eng.fmt(s, Eng.val(s, ev.ch)) : '结局');
     var d = new Date(rec.t);
     var ts = (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
     return '<b>' + esc(s.xing + s.name) + '</b> · ' + I.name + ' · ' + esc(Eng.titleOf(s)) + '<br><small>' + esc(ch) + ' · ' + ts + '</small>';
@@ -400,9 +400,9 @@
       '<div class="help">' +
       '<p>《九重阙》是一款宫闱题材的文字冒险游戏。你将以四种身份之一踏入宫门，在一次次抉择中成长，走向属于你的结局。</p>' +
       '<h4>五维</h4><ul>' + stats + '</ul>' +
-      '<h4>抉择</h4><p>每个事件有两到四个选项。<b>大约每十个选项里有三个是陷阱</b>——但陷阱从不凭空出现：它的线索一定写在当前或之前的文字里。留心人物说过的话、旁人的神色、一件衣裳的针脚。</p>' +
+      '<h4>抉择</h4><p>一生约有五十次抉择（中途另择他路会短一些），每个事件有两到四个选项。<b>大约每十个选项里有三个是陷阱</b>——但陷阱从不凭空出现：它的线索一定写在当前或之前的文字里。留心人物说过的话、旁人的神色、一件衣裳的针脚。</p>' +
       '<p>部分选项需要足够的心计，或此前结下的人情才能解锁，会以“锁”字标出。</p>' +
-      '<h4>结局</h4><p>共十五种结局，含一个隐藏结局。终局时会为你复盘本局的每一处失策及其线索。险境满百、体魄归零，都会提前结束这一生。</p>' +
+      '<h4>结局</h4><p>共十五种结局，含一个隐藏结局。终局时会为你复盘本局的每一处失策及其线索。险境满百、体魄归零，都会提前结束这一生；而每一次稳妥的应对，都会让险境慢慢平息，虚弱的身子也能慢慢养回来。</p>' +
       '<h4>操作</h4><p>点击文字可快进；数字键 1–4 选择选项，空格或回车继续。每次抉择自动存档，另有三格手动存档。进度只保存在本机浏览器中。</p>' +
       '</div>');
   }

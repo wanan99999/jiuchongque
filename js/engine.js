@@ -137,9 +137,16 @@
     var rRaw = Eng.val(s, c.r) || '';          // 结果文字按选择前的状态取
     var why = c.bad ? Eng.val(s, c.why) : '';
     var go = c.go || ev.go;
-    var d = Eng.apply(s, c.eff);
+    var eff = Eng.val(s, c.eff) || {};
+    /* 稳妥行事，风头渐过：每个好选项额外平息一点险境 */
+    if (!c.bad) {
+      eff = Object.assign({}, eff);
+      eff.danger = (eff.danger || 0) - (G.DECAY || 0);
+      if (s.st.health < 60) eff.health = (eff.health || 0) + (G.REGEN || 0);   // 身子虚时，安稳度日也能慢慢养回来
+    }
+    var d = Eng.apply(s, eff);
     var r = Eng.fmt(s, rRaw);                   // 占位符按选择后的状态填（如新位分）
-    var ch = Eng.fmt(s, ev.ch), place = Eng.fmt(s, ev.place);
+    var ch = Eng.fmt(s, Eng.val(s, ev.ch)), place = Eng.fmt(s, Eng.val(s, ev.place));
     s.log.push({ ch: ch, place: place, t: label, r: r, bad: !!c.bad });
     if (c.bad) s.mis.push({ ch: ch, place: place, t: label, why: Eng.fmt(s, why) });
     s.steps++;
