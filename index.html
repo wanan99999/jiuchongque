@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7d1a1f">
+<title>九重阙 · 宫闱文字冒险</title>
+<meta name="description" content="九重阙：一款宫斗题材的文字冒险游戏。宫女、世家小姐、秦淮花魁、太医署医女，四种身份，十五种结局。">
+<meta property="og:title" content="九重阙 · 宫闱文字冒险">
+<meta property="og:description" content="侯门一入深如海——四种身份，十五种结局，每一步都留有痕迹。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='8' fill='%23a1262b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f4ecdc' font-family='KaiTi,STKaiti,serif'%3E阙%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 标题 -->
+  <section id="scr-title" class="screen active" aria-label="标题">
+    <div class="petals" aria-hidden="true"></div>
+    <div class="title-wrap">
+      <svg class="palace" viewBox="0 0 600 230" aria-hidden="true">
+        <g fill="currentColor">
+          <rect x="230" y="30" width="140" height="7" rx="2"/>
+          <path d="M222 22 q8 4 10 15 h-10z M378 22 q-8 4 -10 15 h10z"/>
+          <path d="M150 74 Q300 34 450 74 L492 60 Q482 84 446 92 L154 92 Q118 84 108 60 Z"/>
+          <rect x="178" y="92" width="244" height="26"/>
+          <path d="M70 136 Q300 98 530 136 L578 120 Q566 148 522 156 L78 156 Q34 148 22 120 Z"/>
+          <rect x="92" y="156" width="416" height="46"/>
+          <rect x="40" y="202" width="520" height="10"/>
+          <rect x="20" y="212" width="560" height="10"/>
+        </g>
+        <g fill="var(--paper)" opacity=".5">
+          <rect x="122" y="160" width="6" height="42"/><rect x="182" y="160" width="6" height="42"/>
+          <rect x="242" y="160" width="6" height="42"/><rect x="352" y="160" width="6" height="42"/>
+          <rect x="412" y="160" width="6" height="42"/><rect x="472" y="160" width="6" height="42"/>
+          <rect x="276" y="166" width="48" height="36" rx="2"/>
+        </g>
+      </svg>
+      <h1 class="logo"><span>九</span><span>重</span><span>阙</span></h1>
+      <p class="sub">侯门一入深如海</p>
+      <nav class="menu">
+        <button class="btn primary" data-act="new">开始新局</button>
+        <button class="btn" data-act="continue" id="btn-continue" hidden>继续游戏</button>
+        <button class="btn" data-act="load">读取存档</button>
+        <button class="btn" data-act="gallery">结局图鉴 <small id="end-count"></small></button>
+        <button class="btn" data-act="help">玩法说明</button>
+      </nav>
+      <p class="title-foot">四种身份 · 十五种结局 · 每一步都留有痕迹</p>
+    </div>
+  </section>
+
+  <!-- 选择身份 -->
+  <section id="scr-select" class="screen" aria-label="选择身份">
+    <div class="sel-wrap">
+      <header class="sel-head">
+        <button class="link" data-act="title">‹ 返回</button>
+        <h2>择 一 身 份</h2>
+        <span></span>
+      </header>
+      <div class="id-grid" id="id-grid"></div>
+      <div class="name-box" id="name-box" hidden>
+        <div class="name-row">
+          <label>姓 <input id="in-xing" maxlength="2" autocomplete="off"></label>
+          <label>名 <input id="in-ming" maxlength="3" autocomplete="off"></label>
+          <button class="btn small" id="btn-rand" type="button">随机</button>
+        </div>
+        <p class="name-note" id="name-note"></p>
+        <button class="btn primary wide" id="btn-start">入 局</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 游戏 -->
+  <section id="scr-game" class="screen" aria-label="游戏">
+    <header class="hud">
+      <div class="hud-row">
+        <div class="who">
+          <span class="seal" id="h-seal">婢</span>
+          <div class="who-t"><b id="h-title"></b><small id="h-name"></small></div>
+        </div>
+        <div class="chap" id="h-chap"></div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </header>
+    <main class="stage" id="stage">
+      <article class="card" id="card">
+        <div class="place" id="place"></div>
+        <div class="text" id="text"></div>
+        <div class="deltas" id="enter-d"></div>
+        <div class="result" id="result" hidden>
+          <div class="r-pick" id="r-pick"></div>
+          <div class="r-text" id="r-text"></div>
+          <div class="deltas" id="r-d"></div>
+        </div>
+        <div class="choices" id="choices"></div>
+        <div class="tap-hint" id="tap-hint">点击文字可快进</div>
+      </article>
+    </main>
+    <footer class="dock">
+      <button data-act="log">记事</button>
+      <button data-act="save">存档</button>
+      <button data-act="load">读档</button>
+      <button data-act="settings">设置</button>
+      <button data-act="title">标题</button>
+    </footer>
+  </section>
+
+  <!-- 结局 -->
+  <section id="scr-end" class="screen" aria-label="结局">
+    <div class="end-wrap" id="end-wrap"></div>
+  </section>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <header><h3 id="modal-title"></h3><button class="modal-x" data-act="close" aria-label="关闭">×</button></header>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="js/data/core.js"></script>
+<script src="js/data/main.js"></script>
+<script src="js/data/gongnu.js"></script>
+<script src="js/data/shijia.js"></script>
+<script src="js/data/huakui.js"></script>
+<script src="js/data/yinv.js"></script>
+<script src="js/data/endings.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
